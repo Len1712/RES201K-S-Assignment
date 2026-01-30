@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Research Assignment By @Len</title>
+  <style>
+   /* ====== Brand Palette ====== */
+:root {
+  --wing-green: #8BC34A;
+  --wing-blue:  #2196F3;
+  --text-dark:  #222222;
+  --text-light: #FFFFFF;
+  --bg-light:   #F7F9FC;
+  --gray-100:   #F0F2F5;
+  --gray-300:   #D9DEE5;
+}
+
+/* ====== Base ====== */
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, sans-serif;
+  color: var(--text-dark);
+  background: var(--bg-light);
+  line-height: 1.6;
+}
+a { color: inherit; text-decoration: none; }
+img { max-width: 100%; display: block; }
+
+/* ====== Header / Nav ====== */
+header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: linear-gradient(to right, var(--wing-blue), var(--wing-green));
+  color: var(--text-light);
+  box-shadow: 0 6px 16px rgba(0,0,0,0.08);
+}
+.nav {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 14px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.brand {
+  font-weight: 700;
+  letter-spacing: 0.2px;
+}
+.menu {
+  display: flex;
+  gap: 22px;
+}
+.menu a {
+  padding: 8px 10px;
+  border-radius: 6px;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+.menu a:hover {
+  background: rgba(255,255,255,0.18);
+}
+
+/* ====== Hero ====== */
+.hero {
+  background: linear-gradient(135deg, var(--wing-green) 0%, var(--wing-blue) 100%);
+  color: var(--text-light);
+  padding: 80px 20px;
+}
+.hero__inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 32px;
+  align-items: center;
+}
+.hero h1 {
+  margin: 0 0 10px;
+  font-size: clamp(28px, 5vw, 44px);
+  letter-spacing: 0.3px;
+}
+.hero p {
+  margin: 0 0 24px;
+  font-size: clamp(16px, 2.5vw, 18px);
+  opacity: 0.9;
+}
+.cta {
+  display: inline-block;
+  background: var(--wing-blue);
+  color: var(--text-light);
+  padding: 12px 18px;
+  border-radius: 10px;
+  font-weight: 600;
+  box-shadow: 0 8px 20px rgba(33,150,243,0.25);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.cta:hover { transform: translateY(-2px); box-shadow: 0 12px 28px rgba(33,150,243,0.35); }
+
+.hero__card {
+  background: #ffffff;
+  border: 1px solid var(--gray-300);
+  border-radius: 14px;
+  padding: 18px;
+}
+.hero__card h3 { margin: 0 0 10px; font-size: 16px; color: #4a4a4a; }
+.tags { display: flex; flex-wrap: wrap; gap: 8px; }
+.tag {
+  background: var(--gray-100);
+  border: 1px solid var(--gray-300);
+  color: #333;
+  padding: 6px 10px;
+  border-radius: 999px;
+  font-size: 13px;
+}
+
+/* ====== Sections ====== */
+section {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 60px 20px;
+}
+.section__title {
+  font-size: 22px;
+  margin: 0 0 18px;
+  letter-spacing: 0.2px;
+}
+.section__desc {
+  margin: 0 0 28px;
+  color: #555;
+}
+
+/* ====== Grid Gallery ====== */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+.card {
+  background: #ffffff;
+  border: 1px solid var(--gray-300);
+  border-radius: 14px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.card:hover { transform: translateY(-3px); box-shadow: 0 10px 24px rgba(0,0,0,0.08); }
+.thumb {
+  aspect-ratio: 4 / 3;
+  background: linear-gradient(135deg, var(--wing-blue) 0%, var(--wing-green) 100%);
+}
+.card__body { padding: 14px; }
+.card__title { font-weight: 600; margin: 0 0 6px; }
+.card__meta { font-size: 13px; color: #666; }
+
+/* ====== Strategic Marketing (case studies) ====== */
+.case {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+.case__item {
+  background: #ffffff;
+  border: 1px solid var(--gray-300);
+  border-radius: 14px;
+  padding: 18px;
+  max-width: 540px;       /* ✅ limits width */
+  margin: 0 auto 24px;     /* ✅ centers and adds spacing */
+}
+
+.video-row {
+  display: flex;
+  gap: 18px;
+  justify-content: center;
+  flex-wrap: wrap; /* allows wrapping on smaller screens */
+  margin-bottom: 40px;
+}
+
+.video-block {
+  max-width: 520px;
+  flex: 1 1 320px;
+  text-align: center;
+}
+
+.video-compact {
+  width: 100%;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.cta {
+  display: inline-block;
+  background: var(--wing-blue);
+  color: white;
+  padding: 10px 16px;
+  border-radius: 8px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+
+.case__item h4 { margin: 0 0 8px; }
+.case__item p { margin: 0; color: #555; }
+
+/* ====== Footer ====== */
+footer {
+  background: linear-gradient(to right, var(--wing-green), var(--wing-blue));
+  color: var(--text-light);
+  border-top: 1px solid var(--gray-300);
+  margin-top: 40px;
+}
+.footer__inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 24px 20px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+  align-items: center;
+}
+.social { display: flex; gap: 12px; }
+.social a {
+  background: var(--wing-blue);
+  color: var(--text-light);
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-size: 14px;
+}
+
+/* ====== Responsive ====== */
+@media (max-width: 900px) {
+  .hero__inner { grid-template-columns: 1fr; }
+  .grid { grid-template-columns: repeat(2, 1fr); }
+  .case { grid-template-columns: 1fr; }
+  .menu { gap: 14px; }
+}
+@media (max-width: 560px) {
+  .grid { grid-template-columns: 1fr; }
+  .footer__inner { grid-template-columns: 1fr; text-align: center; }
+  .menu { display: none; }
+}
+@media (max-width: 700px) {
+  .video-row {
+    flex-direction: column;
+    align-items: center;
+  }
+}
+
+  </style>
+</head>
+<body>
+
+  <!-- ====== Header / Navigation ====== -->
+  <header>
+    <nav class="nav">
+      <div class="brand">Research Assignment</div>
+      <div class="menu">
+
+		
+       
+      </div>
+    </nav>
+  </header>
+
+
+  <!-- ====== About Me ====== -->
+ <section id="about">
+  <h2 class="section__title"> ✏️ សេចក្ដីសង្ខេបពីសកម្មភាពដែលក្រុមយើងខ្ញុំបានចូលរួមចុះស្ទង់មតិដោយផ្ទាល់ ✏️ </h2>
+  <p class="section__desc">
+		ក្នុងដំណើរការចុះស្រាវជ្រាវដោយផ្ទាល់នេះ ក្រុមស្រាវជ្រាវយើងខ្ញុំបានជួបប្រទះនឹងសភាពបរិយាកាសស្រស់ស្រាយ និងការចូលរួមយ៉ាងសកម្មពីសំណាក់អ្នកចូលរួមការស្ទង់មតិ។
+
+😄 ​ទឹកមុខរីករាយ និងស្មោះត្រង់៖ អ្នកចូលរួមភាគច្រើនបង្ហាញអារម្មណ៍សប្បាយរីករាយ តាមរយៈការសើចសប្បាយ ស្នាមញញឹម  និងការចូលរួមដោយស្មោះត្រង់។ ពួកគេមិនស្ទាក់ស្ទើរនៅពេលឆ្លើយសំណួរ ហើយបង្ហាញពីការយល់ដឹង និងចំណាប់អារម្មណ៍ចំពោះប្រធានបទ AI នេះ។
+
+📱 ​សកម្មភាពប្រើទូរស័ព្ទ និងសរសេរតាមសៀវភៅ៖ មានអ្នកខ្លះកំពុងសរសេរតាមសៀវភៅ ឬប្រើទូរស័ព្ទដើម្បីឆ្លើយសំណួរ ដែលបង្ហាញពីការចូលរួមយ៉ាងសកម្ម និងការយកចិត្តទុកដាក់រវាងគ្នានិងតាមមធ្យោបាយរៀងៗខ្លួន និងសបញ្ជាក់ពីភាពបត់បែន ជាមួយនិងសម័យបច្ចេកវិទ្យាទំនើបនេះ។
+
+🧍‍♀️🧍‍♂️ ​ការរួមគ្នាជាក្រុម៖ ការឈរឬអង្គុយជាក្រុមបង្ហាញពីសភាពសហការណ៍ និងការគាំទ្រគ្នាទៅវិញទៅមក។ ទឹកមុខរបស់ពួកយើងម្នាក់ៗបង្ហាញពីភាពស្និទ្ធស្នាល និងការចូលរួមដោយយកចិត្តទុកដាក់ និងសប្បាយរីករាយ។
+
+🌳 ​បរិយាកាសធម្មជាតិជួយបង្កើនអារម្មណ៍ល្អ៖ ការចុះស្រាវជ្រាវនៅបរិវេណសួន ឬបណ្តោយបឹងតាមសាលាភូមិន្ទភ្នំពេញ ជួយបង្កើនអារម្មណ៍ស្ងប់ស្ងាត់ និងបន្ថែមអោយនូវភាពស្រស់ស្រាយរបស់អ្នកចូលរួម។
+
+សរុបមក ការចុះស្រាវជ្រាវនេះមិនត្រឹមតែប្រមូលទិន្នន័យប៉ុណ្ណោះទេ ប៉ុន្តែវាជាសកម្មភាពដែលបង្កើនការចូលរួម និងអារម្មណ៍វិជ្ជមានរបស់អ្នកចូលរួមផង និងក្រុមនិស្សិតដែលចុះធ្វើការស្រាវជ្រាវស្ទង់មតិផងដែរ។
+
+  </section>
+
+  <!-- ====== Design Showcase (Grid Gallery) ====== -->
+  <section id="showcase">
+    <h2 class="section__title">រូបភាពចុះស្រង់មតិផ្ទាល់ ជាមួយនិស្សិតនៅសាកលវិទ្យាល័យកម្ពុជា និងសាលាភូមិន្ទភ្នំពេញ</h2>
+   
+<div class="grid"> <!-- Project 1 -->
+	
+
+	<article class="card"> 
+		<div class="thumb"> 
+		<img src="Images/1.jpg" alt="Brand System — Retail"> </div>
+		<div class="card__body"> <h3 class="card__title"></h3> 
+		
+	  </article>
+
+
+      <article class="card">
+        <div class="thumb">
+		<img src="Images/2.jpg" alt="Brand System — Retail"> </div>
+        <div class="card__body"> <h3 class="card__title"></h3>
+         
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="thumb">
+		<img src="Images/3.jpg" alt="Brand System — Retail"> </div>
+        <div class="card__body"></h3>
+          <div class="card__meta"></div>
+        </div>
+      </article>
+	  
+	  
+	  <article class="card"> 
+		<div class="thumb"> 
+		<img src="Images/4.jpg" alt="Brand System — Retail"> </div>
+		<div class="card__body"> <h3 class="card__title"></h3> 
+		<div class="card__meta"> </div>
+	  </article>
+
+
+      <article class="card">
+        <div class="thumb">
+		<img src="Images/5.jpg" alt="Brand System — Retail"> </div>
+        <div class="card__body"> <h3 class="card__title"></h3>
+          <div class="card__meta"></div>
+        </div>
+      </article>
+
+       <article class="card">
+        <div class="thumb">
+		<img src="Images/6.jpg" alt="Brand System — Retail"> </div>
+        <div class="card__body">
+          <h3 class="card__title"></h3>
+          <div class="card__meta"></div>
+        </div>
+      </article>
+	
+  </section>
+
+ <section id="motion">
+  <h2 class="section__title">Videos</h2>
+  <p class="section__desc">Our Funny Activities</p>
+
+  <div class="video-row">
+  <div class="video-block">
+    <h4>សកម្មភាពនៅសាលាភូមិន្ទភ្នំពេញ</h4>
+    <video class="video-compact" controls muted loop playsinline>
+      <source src="Video/vd1.mp4" type="video/mp4">
+    </video>
+  </div>
+
+  <div class="video-block">
+    <h4>សកម្មភាពនៅសាលាភូមិន្ទភ្នំពេញ</h4>
+    <video class="video-compact" controls muted loop playsinline>
+      <source src="Video/vd2.mp4" type="video/mp4">
+    </video>
+  </div>
+
+  
+</div>
+
+</section>
+
+
+  <!-- ====== Footer ====== -->
+  <footer>
+    <div class="footer__inner">
+      <div>
+        © <span id="year"></span> Soeng Soksreylen — Phnom Penh & Cambodia
+      </div>
+      <div class="social">
+        <a href="mailto:soengsoksreylen999@gmail.com">Email</a>
+       <a href="https://t.me/Malen1712" target="_blank">Telegram</a>
+
+        <a href="https://www.facebook.com/share/1CMQc7vZbx/" aria-label="Facebook">Facebook</a>
+      <a href="tel:0964590308" class="cta">Call Now</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Auto-update year
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
